@@ -9,11 +9,12 @@
 #include <stdio.h>
 #include "soccer_team.h"
 
+// Function to print soccer teams file content
 void printSoccerTeams(SoccerTeam loadedSoccerTeams[5]) {
     int i = 0;
     
     // Print read soccer teams to output
-    printf("\nLoaded soccer teams from file:\n");
+    printf("\nLoaded soccer teams:\n\n");
     while (i < 5) {
         printf("Team %d:\n", i+1);
         printf("  Name: %s\n", loadedSoccerTeams[i].teamName);
@@ -28,22 +29,32 @@ void printSoccerTeams(SoccerTeam loadedSoccerTeams[5]) {
 }
 
 int main(int argc, const char * argv[]) {
-    FILE* file = NULL;   // File pointer
-    const char *FILENAME = "soccer_team.dat";
+    
+    FILE* file = NULL;  // File pointer
+    char filename[256]; // User-entered file
+
+    // Ask user to enter the .dat file to open
+    printf("\nEnter the soccer team file to open:\n");
+
+    // User-entered filename
+    scanf("%255s", filename);
     
     // Try to open the file
-    file = fopen(FILENAME, "rb");
+    file = fopen(filename, "rb");
     if (file == NULL) {
-        printf("Could not open file %s for reading.\n", FILENAME);
+        printf("Could not open file %s for reading.\n", filename);
         return EXIT_FAILURE;
     }
+    
     SoccerTeam loadedSoccerTeams[5];
-    // Read games from file
+    
+    // Read soccer teams from file
     fread(loadedSoccerTeams, sizeof(SoccerTeam), 5, file);
+    
     // Done with file, so close it
     fclose(file);
 
-    // Print read soccer teams to output
+    // Print read soccer teams
     printSoccerTeams(loadedSoccerTeams);
     
     return EXIT_SUCCESS;
